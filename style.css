@@ -1,0 +1,242 @@
+/* ====== Fondo con overlay oscuro ====== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: url('https://img.redestelecom.es/wp-content/uploads/2023/02/09082703/59077_27.jpg') center/cover no-repeat fixed;
+  color: white;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+
+/* Cabecera */
+.page-header {
+  background-color: #2c3e50;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 1.8rem;
+}
+
+/* Botonera principal */
+.add-button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.add-button button,
+.add-button select {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+#toggleForm { background-color: #27ae60; }
+#toggleForm:hover { background-color: #2ecc71; }
+#filterOperator { background-color: #34495e; }
+
+/* ====== Modal flotante ====== */
+.container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  max-width: 400px;
+  width: 90%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px 20px;
+  border-radius: 10px;
+  color: #2c3e50;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1000;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.container.open {
+  display: flex;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: none;
+}
+.modal-backdrop.show { display: block; }
+
+.container label { font-weight: bold; margin-bottom: 5px; }
+.container input,
+.container select,
+.container textarea,
+.container button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.container button[type="submit"] {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+.container button[type="submit"]:hover { background-color: #2ecc71; }
+.close-btn {
+  position: absolute;
+  top: 10px; 
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #e74c3c;
+  cursor: pointer;
+}
+
+/* Contenedor de resultados en columnas */
+#output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+}
+.section h2 {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(0,0,0,0.5);
+  margin-bottom: 15px;
+}
+
+/* Colores de operadoras */
+.operator-orange h2 { background-color: #ff6600; }
+.operator-r h2 { background-color: #0066cc; }
+.operator-mas-movil h2 { background-color: #f1c40f; color: #2c3e50; }
+.operator-otra h2 { background-color: #8e44ad; }
+.operator-movistar h2 { background-color: #1a237e; }
+
+
+/* Tarjetas */
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+.team-card {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background-color: #000;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.team-card:hover { transform: scale(1.05); }
+.team-card::before {
+  content: "";
+  position: absolute;
+  inset:0;
+  background: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  z-index: 0;
+}
+.team-header {
+  position: relative;
+  z-index:2;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align:center;
+  color:white;
+  background: rgba(0,0,0,0.5);
+  padding:10px;
+  border-radius:50%;
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  text-shadow:0 0 5px rgba(0,0,0,0.8);
+}
+.team-header a {
+  color:white; text-decoration:none; width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+}
+.team-description {
+  position:relative; z-index:2;
+  font-size:0.8rem;
+  background: rgba(0,0,0,0.5);
+  padding:3px 6px;
+  border-radius:5px;
+  text-align:center;
+}
+.actions {
+  position: relative; z-index:2;
+  display:flex; gap:4px;
+  margin-top:5px;
+}
+.actions button {
+  padding:1px 3px;
+  font-size:0.5rem;
+  border:none;
+  border-radius:2px;
+  color:white;
+  cursor:pointer;
+  background-color: rgba(0,0,0,0.6);
+}
+.actions .edit { background-color:#2ecc71; }
+.actions .delete { background-color:#e74c3c; }
+
+/* Responsive móvil */
+@media (max-width:600px) {
+  /* Escalar todo el contenido principal */
+  #mainContent {
+    transform: scale(0.5);
+    transform-origin: top center;
+  }
+
+  /* Ajustar altura para scroll correcto */
+  body {
+    height: 200%;
+  }
+
+  #output { flex-direction: column; align-items: center; }
+  .team-card { width:100px; height:100px; }
+  .section { width:160px; }
+  .add-button { flex-direction: column; }
+  .add-button button, .add-button select { width:100%; }
+}

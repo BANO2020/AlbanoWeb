@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Técnico Albano</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="mainContent">
+    <header class="page-header">
+      <h1>Albano</h1>
+    </header>
+
+    <!-- Botonera principal -->
+    <div class="add-button">
+      <button id="toggleForm">➕ Añadir</button>
+      <select id="filterOperator">
+        <option value="">Todas</option>
+        <option value="Orange">Orange</option>
+        <option value="R">R</option>
+        <option value="MAS MOVIL">MAS MOVIL</option>
+        <option value="MOVISTAR">MOVISTAR</option>
+        <option value="OTRA">OTRA</option>
+      </select>
+    </div>
+
+    <!-- Contenedor de resultados -->
+    <div id="output"></div>
+  </div>
+
+  <!-- Fondo oscuro del modal -->
+  <div id="modalBackdrop" class="modal-backdrop"></div>
+
+  <!-- Contenedor del formulario modal -->
+  <div class="container" id="formContainer">
+    <button id="closeForm" class="close-btn">×</button>
+    <form id="teamForm">
+      <label for="title">Título:</label>
+      <input type="text" id="title" required />
+
+      <label for="link">Dirección web:</label>
+      <input type="url" id="link" required />
+
+      <label for="image">Sube una imagen:</label>
+      <input type="file" id="image" accept="image/*" />
+
+      <label for="description">Descripción:</label>
+      <textarea id="description" rows="3"></textarea>
+
+      <label for="operator">Operadora:</label>
+      <select id="operator" required>
+        <option value="">Selecciona una operadora</option>
+        <option value="Orange">Orange</option>
+        <option value="R">R</option>
+        <option value="MOVISTAR">MOVISTAR</option>
+        <option value="MAS MOVIL">MAS MOVIL</option>
+        <option value="OTRA">OTRA</option>
+      </select>
+
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
